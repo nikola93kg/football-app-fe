@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0C1220;
+    color: #F1F5F9;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  * {
+    border-color: #1E2D45;
+  }
+}
+
+@layer components {
+  /* Card base */
+  .card {
+    @apply rounded-xl border;
+    background: #0E1624;
+    border-color: rgba(255,255,255,0.07);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .card-elevated {
+    @apply rounded-xl border;
+    background: #131f35;
+    border-color: rgba(255,255,255,0.07);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  /* Live badge */
+  .badge-live {
+    @apply inline-flex items-center gap-1 rounded-full bg-red-950/80 px-2.5 py-0.5 text-xs font-bold text-live ring-1 ring-live/30;
+  }
+
+  /* Score display */
+  .score-display {
+    @apply font-mono text-4xl font-bold tabular-nums;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1B2640 25%,
+      #243355 50%,
+      #1B2640 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+
+  /* Pitch line accent */
+  .pitch-accent {
+    @apply relative;
+  }
+  .pitch-accent::before {
+    content: '';
+    @apply absolute left-0 top-0 h-full w-0.5 rounded-full bg-green-glow;
+  }
+
+  /* Table row hover */
+  .table-row-hover {
+    @apply transition-colors duration-150 hover:bg-pitch-600/50;
+  }
+
+  /* ── Hero dashboard ── */
+  .hero-pitch {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Glassmorphism stat card */
+  .glass-card {
+    background: rgba(20, 30, 46, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  /* Live pulse ring */
+  .live-ring {
+    position: relative;
+  }
+  .live-ring::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid rgba(239, 68, 68, 0.6);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Bento grid card */
+  .bento-card {
+    @apply rounded-2xl p-5;
+    background: #0E1624;
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .bento-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.11);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+
+  /* Neon accent bar */
+  .neon-bar {
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #10B981 0%, #059669 50%, transparent 100%);
+  }
+
+  /* Football floating particle */
+  .ball-particle {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 40%, #94a3b8 100%);
+    box-shadow: inset -3px -3px 6px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.4);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .ball-particle::after {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.2);
+  }
+
+  /* Stat number shine */
+  .stat-shine {
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2A3F6F transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #2A3F6F;
+    border-radius: 2px;
+  }
+}
+
